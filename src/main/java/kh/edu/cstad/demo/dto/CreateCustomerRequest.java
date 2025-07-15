@@ -12,7 +12,11 @@ public record CreateCustomerRequest(
         @NotBlank(message = "phoneNumber is required")
         String phoneNumber ,
 
-        String Remark
+        String Remark,
+        @NotBlank(message = "segment is required")
+        String segment,
+        @NotBlank(message = "nationalIdCard is required")
+        String nationalCardId
 
 ) {
 }

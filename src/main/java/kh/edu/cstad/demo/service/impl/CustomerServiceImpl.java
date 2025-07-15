@@ -1,6 +1,8 @@
 package kh.edu.cstad.demo.service.impl;
 
+import jakarta.transaction.Transactional;
 import kh.edu.cstad.demo.domain.Customer;
+import kh.edu.cstad.demo.domain.KYC;
 import kh.edu.cstad.demo.dto.CreateCustomerRequest;
 import kh.edu.cstad.demo.dto.CustomerResponse;
 import kh.edu.cstad.demo.dto.UpdateCustomerRequest;
@@ -53,6 +55,14 @@ public class CustomerServiceImpl implements CustomerService {
         customer.setIsDeleted(false);
         customer.setAcc(new ArrayList<>()); // user ទើបបង្កើត accounts ចឹង account គាត់គឺ 0 ដូច្នេះ innitialize arraylist បានន័យថា empty arraylist
 
+        KYC kyc = new KYC();
+       // kyc.setId(null);
+        kyc.setNationalCardId(createCustomerRequest.nationalCardId());
+        kyc.setIsVerified(false);
+        kyc.setIsDeleted(false);
+        kyc.setCustomer(customer);
+        customer.setKyc(kyc);
+
         customerRepository.save(customer);
 
 
@@ -82,4 +92,14 @@ public class CustomerServiceImpl implements CustomerService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer Phone Number not found "));
         customerRepository.delete(customer);
     }
+    @Transactional
+    @Override
+    public void disableByPhoneNumber(String phoneNumber) {
+        if (!customerRepository.isExistsByPhoneNumber(phoneNumber)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer phone number not found");
+        }
+        customerRepository.disableByPhoneNumber(phoneNumber);
+    }
+
+
 }

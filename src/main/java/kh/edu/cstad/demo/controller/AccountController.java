@@ -32,7 +32,7 @@ public class AccountController {
         return accountService.getAccountByActNo(actNo);
     }
 
-    @GetMapping("/customer/{phoneNumber}")
+    @GetMapping("/customers/{phoneNumber}")
     public List<AccountResponse> findByCustomerPhoneNumber(@PathVariable String phoneNumber) {
         return accountService.findAccountByCustomerPhoneNumber(phoneNumber);
     }

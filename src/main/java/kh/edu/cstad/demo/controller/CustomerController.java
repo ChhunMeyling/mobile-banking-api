@@ -1,6 +1,7 @@
 package kh.edu.cstad.demo.controller;
 
 import jakarta.validation.Valid;
+import kh.edu.cstad.demo.domain.KYC;
 import kh.edu.cstad.demo.dto.*;
 import kh.edu.cstad.demo.service.AccountService;
 import kh.edu.cstad.demo.service.CustomerService;
@@ -44,6 +45,11 @@ private final AccountService accountService;
         customerService.deleteByPhoneNumber(phoneNumber);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PutMapping("/{phoneNumber}")
+    public void disableByPhoneNumber(@PathVariable String phoneNumber) {
+        customerService.disableByPhoneNumber(phoneNumber);
+    }
 
 
 

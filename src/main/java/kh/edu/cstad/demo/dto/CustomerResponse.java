@@ -7,7 +7,9 @@ public record CustomerResponse(
         String fullName,
         String gender ,
         String email,
-        String phoneNumber,
-        String remark
+        String remark,
+        String segment,
+        boolean verify
+
 ) {
 }

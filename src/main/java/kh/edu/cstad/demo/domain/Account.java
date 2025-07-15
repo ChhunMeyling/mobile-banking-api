@@ -29,6 +29,9 @@ public class Account {
     @Column(nullable = false)
     private Boolean isDeleted;
 
+    @Column(nullable = false)
+    private BigDecimal overLimit;
+
     @ManyToOne
     //@JoinColumn(name = "id") rename foreign key
     private Customer customer;

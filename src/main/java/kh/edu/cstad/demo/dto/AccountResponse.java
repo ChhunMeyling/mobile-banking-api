@@ -9,6 +9,7 @@ public record AccountResponse(
         String fullName,
         String actCurrency ,
         BigDecimal balance,
+        BigDecimal overLimit,
         String typeName,
         boolean isDeleted
 

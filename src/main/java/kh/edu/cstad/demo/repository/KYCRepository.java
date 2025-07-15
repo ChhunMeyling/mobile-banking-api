@@ -1,8 +1,14 @@
 package kh.edu.cstad.demo.repository;
 
 import kh.edu.cstad.demo.domain.KYC;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-public interface KYCRepository extends CrudRepository<KYC, Integer> {
+import java.util.Optional;
+
+public interface KYCRepository extends JpaRepository<KYC, Integer> {
+
 
 }
+

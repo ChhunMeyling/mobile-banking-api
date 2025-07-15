@@ -17,10 +17,11 @@ public interface CustomerMapper {
     //parameter is source data
 
     //Map Customer to CustomerResponse
+//    @Mapping(source = "kyc.nationalCardId", target = "nationalCardId")
+//    @Mapping(source = "kyc.isVerified", target = "isVerified")
+    @Mapping(target = "verify", expression = "java(customer.getKyc() != null ? customer.getKyc().getIsVerified() : false)")
     CustomerResponse fromCustomer(Customer customer);
     Customer toCustomer(CreateCustomerRequest createCustomerRequest);
-
-
     //Partially update
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void toCustomerPartially(UpdateCustomerRequest updateCustomerRequest ,@MappingTarget Customer customer);

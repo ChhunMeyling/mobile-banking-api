@@ -12,7 +12,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity // Create Table
-@Table(name="Customers")
+@Table(name="customers")
 public class Customer {
 
     @Id
@@ -36,10 +36,13 @@ public class Customer {
     @Column(nullable = false)
     private Boolean isDeleted;
 
+    @Column(nullable = false)
+    private String Segment;
+
     @OneToMany(mappedBy = "customer")
     private List<Account> acc ;
 
-    @OneToOne
+    @OneToOne(mappedBy = "customer",cascade = CascadeType.ALL,orphanRemoval = true,fetch = FetchType.LAZY)
     private KYC kyc;
 
 }
